@@ -106,5 +106,5 @@ python -m src.models.resnet_model
 - Edge inference: Exporting the 262K-parameter custom CNN or quantized MobileNet/EfficientNet variants to TensorFlow Lite / ONNX for mobile or drone-based crop scouting
 
 ## Authors
-Benay Baskurt
-Paula Martorell
+- Benay Baskurt
+- Paula Martorell
