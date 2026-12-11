@@ -1,8 +1,6 @@
 # Plant Recognition Project
 
-# plant-recognition
-
-End-to-end computer vision and machine learning pipeline for fine-grained plant species identification and disease diagnosis across **38 species-health classes** on the PlantVillage dataset (~54,305 images; 53,761 retained after sharpness filtering).
+End-to-end computer vision and machine learning pipeline for fine-grained plant species identification and disease diagnosis across **38 species-health classes** on the [PlantVillage dataset](https://www.kaggle.com/datasets/emmarex/plantdisease) (~54,305 images).
 
 Systematically benchmarks classical feature-engineered classifiers, dense neural networks, a lightweight custom CNN, and pretrained transfer-learning backbones (EfficientNetB1, ResNet50), paired with **Grad-CAM** and convolutional feature-map interpretability to verify that predictions rely on genuine pathological lesions rather than background artifacts.
 
@@ -83,7 +81,7 @@ pip install -r requirements.txt
 
 ## Data preparation
 ```text
-Download the PlantVillage Dataset and place the class folders inside data/plantvillage/
+Download the [PlantVillage Dataset](https://www.kaggle.com/datasets/emmarex/plantdisease) and place the class folders inside data/plantvillage/
 ```
 
 ## Feature Engineering and Training
