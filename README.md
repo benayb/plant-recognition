@@ -1,14 +1,16 @@
 # Plant Recognition Project
 
-End-to-end computer vision and machine learning pipeline for fine-grained plant species identification and disease diagnosis across **38 species-health classes** on the PlantVillage dataset (~54,305 images; 53,761 retained after sharpness filtering)[cite: 19, 27].
+# plant-recognition
 
-Systematically benchmarks classical feature-engineered classifiers, dense neural networks, a lightweight custom CNN, and pretrained transfer-learning backbones (EfficientNetB1, ResNet50), paired with **Grad-CAM** and convolutional feature-map interpretability to verify that predictions rely on true pathological lesions, not background artifacts[cite: 14, 27, 43, 47, 54, 60].
+End-to-end computer vision and machine learning pipeline for fine-grained plant species identification and disease diagnosis across **38 species-health classes** on the PlantVillage dataset (~54,305 images; 53,761 retained after sharpness filtering).
+
+Systematically benchmarks classical feature-engineered classifiers, dense neural networks, a lightweight custom CNN, and pretrained transfer-learning backbones (EfficientNetB1, ResNet50), paired with **Grad-CAM** and convolutional feature-map interpretability to verify that predictions rely on genuine pathological lesions rather than background artifacts.
 
 ---
 
 ## Key Results & Model Comparison
 
-All deep learning models were evaluated on identical stratified splits (**70% train / 15% validation / 15% test**, `seed=42`), while classical ML baselines used an **80/20 split** with z-score standardization and SMOTE oversampling fitted strictly on the training fold to prevent data leakage[cite: 27, 28].
+All deep learning models were evaluated on identical stratified splits (**70% train / 15% validation / 15% test**, `seed=42`), while classical ML baselines used an **80/20 split** with z-score standardization and SMOTE oversampling fitted strictly on the training fold to prevent data leakage.
 
 | Model Family | Architecture / Setup | Input Resolution | Trainable Params | Accuracy | Macro F1 | Weighted F1 |
 |---|---|---|---:|---:|---:|---:|
@@ -23,16 +25,16 @@ All deep learning models were evaluated on identical stratified splits (**70% tr
 | **Transfer Learning** | **ResNet50** (frozen backbone + fine-tuned top 20 layers) | `224×224×3` | 568K / 24.16M | **99.3%** | **0.99** | **0.99** |
 
 > **Key Takeaways**
-> - **Spatial structure matters:** Flattening images into 1D vectors (even with 50.3M parameters in an unresized DNN) capped macro F1 at `0.65`, whereas a **262K-parameter custom CNN** jumped to **98.0% accuracy / 0.98 macro F1** by preserving 2D leaf morphology[cite: 36, 40, 43, 44].
-> - **Deployment trade-off:** **ResNet50** delivers the highest overall accuracy (**99.3%**) and lowest validation loss, while the **custom CNN** achieves **98.0% accuracy** with ~90× fewer total parameters—ideal for edge or mobile deployment[cite: 43, 50, 59, 60, 61].
+> - **Spatial structure matters:** Flattening images into 1D vectors (even with 50.3M parameters in an unresized DNN) capped macro F1 at `0.65`, whereas a **262K-parameter custom CNN** jumped to **98.0% accuracy / 0.98 macro F1** by preserving 2D leaf morphology.
+> - **Deployment trade-off:** **ResNet50** delivers the highest overall accuracy (**99.3%**) and lowest validation loss, while the **custom CNN** achieves **98.0% accuracy** with ~90× fewer total parameters—ideal for edge or mobile deployment.
 
 ---
 
 ## Exploratory & Statistical Findings
 
-- **Quality filtering via Laplacian variance:** Images below the 1st percentile sharpness threshold (`Laplacian variance < 35.4`, 544 blurry images) were removed prior to training, retaining **53,761 high-quality images**[cite: 19, 20].
-- **Handcrafted discriminative features:** Non-parametric Mann-Whitney U tests ($p < 0.001$) across 39,221 diseased vs. 15,084 healthy leaves confirmed strong statistical separation in **HSV saturation standard deviation** ($r_{rb} = 0.48$, capturing yellowing/browning heterogeneity), **Laplacian blur score** ($r_{rb} = -0.32$), **GLCM contrast** ($r_{rb} = -0.31$), and **Canny edge density** ($r_{rb} = -0.26$)[cite: 23].
-- **Grad-CAM & feature-map validation:** Early convolutional filters (`conv_layer1`) isolate serrated leaf margins and primary venation, while deeper layers (`conv_layer3`–`conv_layer4`) and Grad-CAM heatmaps localize necrotic lesions and fungal spots rather than the uniform studio background[cite: 54, 55, 57, 60].
+- **Quality filtering via Laplacian variance:** Images below the 1st percentile sharpness threshold (`Laplacian variance < 35.4`, 544 blurry images) were removed prior to training, retaining **53,761 high-quality images**.
+- **Handcrafted discriminative features:** Non-parametric Mann-Whitney U tests ($p < 0.001$) across 39,221 diseased vs. 15,084 healthy leaves confirmed strong statistical separation in **HSV saturation standard deviation** ($r_{rb} = 0.48$, capturing yellowing/browning heterogeneity), **Laplacian blur score** ($r_{rb} = -0.32$), **GLCM contrast** ($r_{rb} = -0.31$), and **Canny edge density** ($r_{rb} = -0.26$).
+- **Grad-CAM & feature-map validation:** Early convolutional filters (`conv_layer1`) isolate serrated leaf margins and primary venation, while deeper layers (`conv_layer3`–`conv_layer4`) and Grad-CAM heatmaps localize necrotic lesions and fungal spots rather than the uniform studio background.
 
 ---
 
@@ -68,7 +70,6 @@ plant-recognition/
     │   └── resnet_model.py      # ResNet50 transfer learning + top-20 layer fine-tuning
     └── visualization/
         └── visualize.py         # EDA distributions, t-SNE embeddings, confusion matrices
-
 ```
 
 ## Environment setup
@@ -86,18 +87,14 @@ Download the PlantVillage Dataset and place the class folders inside data/plantv
 ```
 
 ## Feature Engineering and Training
-#### Extract metadata, filter blurry images, and compute color/texture/edge features
 ```bash
+#Extract metadata, filter blurry images, and compute color/texture/edge features
 python -m src.features.build_features
-```
 
-#### Train classical ML baselines (LogReg, Decision Tree, Bagging, Random Forest, GridSearch SVM)
-```bash
+# Train classical ML baselines (LogReg, Decision Tree, Bagging, Random Forest, GridSearch SVM)
 python -m src.models.train_ml_model
-```
 
-#### Train deep learning architectures
-```bash
+# Train deep learning architectures
 python -m src.models.dnn_model
 python -m src.models.cnn_model
 python -m src.models.efficientnet_model
