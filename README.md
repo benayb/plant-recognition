@@ -87,7 +87,9 @@ Download the PlantVillage Dataset and place the class folders inside data/plantv
 
 ## Feature Engineering and Training
 #### Extract metadata, filter blurry images, and compute color/texture/edge features
+```bash
 python -m src.features.build_features
+```
 
 #### Train classical ML baselines (LogReg, Decision Tree, Bagging, Random Forest, GridSearch SVM)
 ```bash
