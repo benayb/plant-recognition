@@ -1,4 +1,4 @@
-# plant-recognition
+# Plant Recognition Project
 
 End-to-end computer vision and machine learning pipeline for fine-grained plant species identification and disease diagnosis across **38 species-health classes** on the PlantVillage dataset (~54,305 images; 53,761 retained after sharpness filtering)[cite: 19, 27].
 
