@@ -57,8 +57,8 @@ st.set_page_config(
 )
 
 # ── Constants ──────────────────────────────────────────────────────────────────
-MODEL_DIR  = "models"
-ASSETS_DIR = "assets"
+MODEL_DIR  = "src/streamlit/models"
+ASSETS_DIR = "src/streamlit/assets"
 
 DL_IMG_SIZES = {
     "DNN 256x256":    (256, 256),
