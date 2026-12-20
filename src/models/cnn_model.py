@@ -21,7 +21,7 @@ from tensorflow.keras.layers import (
 def build_cnn_model(num_classes, img_size=(256, 256),
                     lr=0.0001, loss='categorical_crossentropy'):
     """
-    Build and compile a 3-block Convolutional Neural Network.
+    Build and compile a 4-block Convolutional Neural Network.
 
     Architecture
     ------------
