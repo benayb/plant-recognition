@@ -124,7 +124,6 @@ sklearn-compat==0.1.5
 slicer==0.0.8
 smmap==5.0.3
 soupsieve==2.8.3
--e git+https://github.com/DataScientest-Studio/dec25_bds_int_plant_recognition.git@03e31153834fa55d5bc3673833c58987e22ae1b3#egg=src
 stack-data==0.6.3
 streamlit==1.55.0
 tenacity==9.1.4
